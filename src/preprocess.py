@@ -1,4 +1,4 @@
-import pandas as import pd 
+import pandas as pd 
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.impute import SimpleImputer
@@ -16,7 +16,7 @@ def create_features(df):
 
 def build_preprocessor(x):
     num_cols = x.select_dtypes(
-        include = ["int64", "flote64"]
+        include = ["int64", "float64"]
     ).columns.tolist()
 
     cat_cols = x.select_dtypes(
@@ -30,7 +30,7 @@ def build_preprocessor(x):
 
     cat_pipeline = Pipeline([
         ("imputer", SimpleImputer (strategy = "most_frequent")),
-        ("encoder", OnHotEncoder (handel_unknown = "ignor"))
+        ("encoder", OneHotEncoder(handle_unknown="ignore"))
     ])
 
     preprocessor = ColumnTransformer([
